@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Recickla · Dia das Mães · Mãe Natureza</title>
+<meta name="description" content="Um quiz especial da Recickla para celebrar o Dia das Mães e a Mãe Natureza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --leaf-deep:#1f3a2b;
+  --leaf:#2f5d3a;
+  --moss:#5e7a4a;
+  --sage:#a8b89a;
+  --cream:#f4ecdc;
+  --paper:#ede2cb;
+  --terracotta:#c1593a;
+  --clay:#e07a4f;
+  --honey:#e8a447;
+  --ink:#231d12;
+  --shadow: 0 1px 0 rgba(35,29,18,.04), 0 12px 30px -12px rgba(35,29,18,.18);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+html, body{
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-optical-sizing: auto;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* paper-grain texture */
+body::before{
+  content:"";
+  position: fixed; inset:0;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(193,89,58,.07) 0, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(47,93,58,.09) 0, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(232,164,71,.05) 0, transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
+body::after{
+  content:"";
+  position: fixed; inset:0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='5'/><feColorMatrix values='0 0 0 0 0.14  0 0 0 0 0.11  0 0 0 0 0.07  0 0 0 0.18 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity:.35;
+  mix-blend-mode: multiply;
+  pointer-events:none;
+  z-index:1;
+}
+
+.wrap{
+  position: relative;
+  z-index: 2;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+
+/* ——— hero ——— */
+.brand{
+  display:flex; align-items:center; gap:10px;
+  font-family:'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--leaf-deep);
+  margin-bottom: 28px;
+}
+.brand-dot{
+  width: 8px; height: 8px;
+  background: var(--terracotta);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(193,89,58,.18);
+}
+.brand-line{
+  flex:1; height:1px;
+  background: linear-gradient(to right, var(--leaf-deep), transparent);
+  opacity:.4;
+}
+
+.hero{
+  position: relative;
+  padding: 8px 0 40px;
+  text-align: left;
+}
+
+.kicker{
+  display:inline-block;
+  font-family:'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  background: var(--leaf-deep);
+  color: var(--cream);
+  padding: 6px 12px 5px;
+  border-radius: 999px;
+  margin-bottom: 22px;
+}
+
+h1.title{
+  font-family:'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(48px, 13vw, 64px);
+  line-height: .92;
+  letter-spacing: -0.03em;
+  color: var(--leaf-deep);
+  font-variation-settings: "opsz" 144;
+}
+h1.title em{
+  font-style: italic;
+  font-weight: 400;
+  color: var(--terracotta);
+  display: block;
+}
+h1.title .amp{
+  font-style: italic;
+  color: var(--honey);
+  font-weight: 300;
+  margin: 0 4px;
+}
+
+.lede{
+  margin-top: 22px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 36ch;
+}
+.lede strong{
+  font-weight: 600;
+  color: var(--leaf);
+}
+
+/* decorative leaf */
+.leaf-deco{
+  position: absolute;
+  top: -8px; right: -20px;
+  width: 110px; height: 110px;
+  opacity: .85;
+  transform: rotate(18deg);
+  pointer-events:none;
+}
+
+/* ——— intro card ——— */
+.start-card{
+  margin-top: 36px;
+  background: var(--paper);
+  border: 1px solid rgba(31,58,43,.12);
+  border-radius: 22px;
+  padding: 26px 24px 22px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.start-card::before{
+  content:"❀";
+  position:absolute;
+  top: -14px; left: 24px;
+  background: var(--cream);
+  color: var(--terracotta);
+  font-size: 22px;
+  width: 28px; height: 28px;
+  display:grid; place-items:center;
+  border-radius: 50%;
+  border: 1px solid rgba(31,58,43,.12);
+}
+.start-card h2{
+  font-family:'Fraunces', serif;
+  font-weight: 600;
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--leaf-deep);
+  margin-bottom: 10px;
+}
+.start-card p{
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(35,29,18,.8);
+  margin-bottom: 18px;
+}
+.cta{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--leaf-deep);
+  color: var(--cream);
+  border: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  padding: 14px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform .25s ease, background .25s ease;
+}
+.cta:hover, .cta:focus-visible{
+  background: var(--terracotta);
+  transform: translateY(-1px);
+}
+.cta .arrow{
+  display:inline-block;
+  transition: transform .25s ease;
+}
+.cta:hover .arrow{ transform: translateX(4px); }
+
+/* ——— quiz ——— */
+.quiz{
+  display: none;
+  margin-top: 28px;
+  animation: rise .55s ease both;
+}
+.quiz.active{ display: block; }
+
+@keyframes rise{
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.progress{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-family:'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--leaf-deep);
+}
+.progress-track{
+  flex:1; height: 2px;
+  background: rgba(31,58,43,.15);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill{
+  height: 100%;
+  background: var(--terracotta);
+  width: 0%;
+  transition: width .5s cubic-bezier(.65,0,.35,1);
+}
+
+.q-card{
+  background: var(--paper);
+  border: 1px solid rgba(31,58,43,.12);
+  border-radius: 22px;
+  padding: 28px 24px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.q-num{
+  font-family:'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 60px;
+  line-height: 1;
+  color: var(--terracotta);
+  opacity: .5;
+  position: absolute;
+  top: 14px; right: 22px;
+  pointer-events: none;
+}
+.q-text{
+  font-family:'Fraunces', serif;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--leaf-deep);
+  margin-bottom: 22px;
+  letter-spacing: -0.01em;
+  max-width: 28ch;
+}
+
+.options{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.option{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--cream);
+  border: 1.5px solid rgba(31,58,43,.14);
+  border-radius: 16px;
+  padding: 14px 16px;
+  text-align: left;
+  font-family:'Fraunces', serif;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all .25s ease;
+  width: 100%;
+  font-weight: 400;
+}
+.option:hover{
+  border-color: var(--moss);
+  transform: translateX(2px);
+}
+.option-letter{
+  width: 28px; height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: transparent;
+  border: 1.5px solid rgba(31,58,43,.3);
+  display:grid; place-items:center;
+  font-family:'DM Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--leaf-deep);
+  transition: all .25s ease;
+}
+
+.option.correct{
+  background: rgba(94,122,74,.15);
+  border-color: var(--leaf);
+  color: var(--leaf-deep);
+}
+.option.correct .option-letter{
+  background: var(--leaf);
+  color: var(--cream);
+  border-color: var(--leaf);
+}
+.option.wrong{
+  background: rgba(193,89,58,.1);
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+.option.wrong .option-letter{
+  background: var(--terracotta);
+  color: var(--cream);
+  border-color: var(--terracotta);
+}
+.option.disabled{
+  pointer-events: none;
+  opacity: .5;
+}
+.option.disabled.correct, .option.disabled.wrong{ opacity: 1; }
+
+/* feedback */
+.feedback{
+  margin-top: 18px;
+  padding: 18px 18px 16px;
+  border-radius: 14px;
+  background: var(--leaf-deep);
+  color: var(--cream);
+  font-size: 15px;
+  line-height: 1.5;
+  display: none;
+  position: relative;
+  animation: fade .4s ease both;
+}
+.feedback.show{ display: block; }
+.feedback strong{
+  display:block;
+  font-family:'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--honey);
+  margin-bottom: 6px;
+}
+@keyframes fade{
+  from{ opacity:0; transform: translateY(6px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+
+.next-btn{
+  margin-top: 18px;
+  width: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--terracotta);
+  color: var(--cream);
+  border: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  padding: 16px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform .25s ease, background .25s ease;
+  animation: fade .4s ease .15s both;
+}
+.next-btn.show{ display: inline-flex; }
+.next-btn:hover{ background: var(--leaf-deep); }
+
+/* ——— gate (form) ——— */
+.gate{
+  display: none;
+  margin-top: 28px;
+  animation: rise .55s ease both;
+}
+.gate.active{ display: block; }
+
+.gate-card{
+  background: var(--paper);
+  border: 1px solid rgba(31,58,43,.12);
+  border-radius: 22px;
+  padding: 30px 24px 26px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.gate-card::before{
+  content:"✿";
+  position:absolute;
+  top: -16px; left: 24px;
+  background: var(--cream);
+  color: var(--honey);
+  font-size: 22px;
+  width: 32px; height: 32px;
+  display:grid; place-items:center;
+  border-radius: 50%;
+  border: 1px solid rgba(31,58,43,.12);
+}
+.gate-eyebrow{
+  font-family:'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 10px;
+}
+.gate-card h2{
+  font-family:'Fraunces', serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  color: var(--leaf-deep);
+  letter-spacing: -0.015em;
+  margin-bottom: 10px;
+}
+.gate-card h2 em{
+  font-style: italic;
+  color: var(--terracotta);
+}
+.gate-card .gate-lede{
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(35,29,18,.78);
+  margin-bottom: 22px;
+}
+
+.field{
+  display: block;
+  margin-bottom: 14px;
+}
+.field label{
+  display:block;
+  font-family:'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--leaf-deep);
+  margin-bottom: 7px;
+  opacity: .8;
+}
+.field input{
+  width: 100%;
+  background: var(--cream);
+  border: 1.5px solid rgba(31,58,43,.18);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-family:'Fraunces', serif;
+  font-size: 16px;
+  color: var(--ink);
+  transition: border-color .25s ease, background .25s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.field input:focus{
+  outline: none;
+  border-color: var(--leaf);
+  background: #fff;
+}
+.field input::placeholder{
+  color: rgba(35,29,18,.35);
+  font-style: italic;
+}
+.field.error input{
+  border-color: var(--terracotta);
+  background: rgba(193,89,58,.06);
+}
+.field-error{
+  display: none;
+  font-family:'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-top: 6px;
+}
+.field.error .field-error{ display: block; }
+
+.consent{
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 6px 0 18px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(35,29,18,.7);
+  cursor: pointer;
+}
+.consent input{
+  margin-top: 3px;
+  width: 16px; height: 16px;
+  accent-color: var(--leaf);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.gate-submit{
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--leaf-deep);
+  color: var(--cream);
+  border: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  padding: 16px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform .25s ease, background .25s ease;
+}
+.gate-submit:hover, .gate-submit:focus-visible{
+  background: var(--terracotta);
+  transform: translateY(-1px);
+}
+.gate-submit:disabled{
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
+}
+.gate-foot{
+  margin-top: 14px;
+  font-family:'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: rgba(31,58,43,.5);
+  text-align: center;
+}
+
+/* ——— final ——— */
+.final{
+  display: none;
+  margin-top: 28px;
+  text-align: center;
+  animation: rise .6s ease both;
+}
+.final.active{ display: block; }
+.final-mark{
+  font-family:'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 14px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 16px;
+}
+.final h2{
+  font-family:'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(40px, 11vw, 54px);
+  line-height: .95;
+  letter-spacing: -0.02em;
+  color: var(--leaf-deep);
+  margin-bottom: 22px;
+}
+.final h2 em{
+  font-style: italic;
+  color: var(--terracotta);
+  display: block;
+}
+.score-card{
+  background: var(--leaf-deep);
+  color: var(--cream);
+  border-radius: 22px;
+  padding: 28px 24px;
+  margin: 0 auto 24px;
+  position: relative;
+  overflow: hidden;
+}
+.score-card::before{
+  content:"";
+  position:absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 0%, rgba(232,164,71,.18), transparent 50%);
+  pointer-events:none;
+}
+.score-num{
+  font-family:'Fraunces', serif;
+  font-weight: 300;
+  font-size: 86px;
+  line-height: 1;
+  color: var(--honey);
+  position: relative;
+}
+.score-num span{
+  font-size: 40px;
+  color: var(--cream);
+  opacity: .55;
+}
+.score-label{
+  font-family:'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  margin-top: 8px;
+  opacity:.7;
+}
+.score-msg{
+  margin-top: 18px;
+  font-family:'Fraunces', serif;
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.4;
+  position: relative;
+}
+
+.tribute{
+  background: var(--paper);
+  border: 1px solid rgba(31,58,43,.12);
+  border-radius: 22px;
+  padding: 26px 24px;
+  text-align: left;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+.tribute h3{
+  font-family:'Fraunces', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--leaf-deep);
+  margin-bottom: 12px;
+}
+.tribute p{
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(35,29,18,.82);
+  margin-bottom: 14px;
+}
+.tribute p:last-child{ margin-bottom: 0; }
+.tribute .signoff{
+  font-family:'Fraunces', serif;
+  font-style: italic;
+  color: var(--terracotta);
+  font-weight: 500;
+}
+
+.share-row{
+  display:flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.share-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width: 100%;
+  padding: 15px 22px;
+  border-radius: 999px;
+  font-family:'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: transform .2s ease, background .25s ease;
+}
+.share-btn.primary{
+  background: var(--terracotta);
+  color: var(--cream);
+}
+.share-btn.primary:hover{ background: var(--leaf-deep); }
+.share-btn.ghost{
+  background: transparent;
+  color: var(--leaf-deep);
+  border: 1.5px solid rgba(31,58,43,.25);
+}
+.share-btn.ghost:hover{
+  background: var(--leaf-deep);
+  color: var(--cream);
+  border-color: var(--leaf-deep);
+}
+
+footer{
+  text-align: center;
+  margin-top: 40px;
+  font-family:'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: rgba(31,58,43,.55);
+  position: relative;
+  z-index: 2;
+}
+footer span{ color: var(--terracotta); }
+
+/* small flourish */
+.divider{
+  display:flex; align-items:center; gap:10px;
+  margin: 22px 0 0;
+  font-family:'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--moss);
+  justify-content: center;
+}
+.divider::before, .divider::after{
+  content:"";
+  flex:1; height:1px;
+  background: rgba(94,122,74,.3);
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- brand -->
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <span>Recickla · @recickla</span>
+    <span class="brand-line"></span>
+    <span>10·05·26</span>
+  </div>
+
+  <!-- hero -->
+  <section class="hero">
+    <svg class="leaf-deco" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M60 10 C 30 30, 20 60, 30 95 C 55 90, 80 70, 95 40 C 85 25, 75 15, 60 10 Z"
+            fill="#5e7a4a" opacity=".85"/>
+      <path d="M60 15 C 50 40, 45 65, 35 90" stroke="#1f3a2b" stroke-width="1.2" fill="none" opacity=".7"/>
+      <path d="M50 35 L 70 30 M 45 55 L 75 48 M 42 75 L 70 65" stroke="#1f3a2b" stroke-width="1" opacity=".55"/>
+    </svg>
+
+    <span class="kicker">Dia das Mães · 2026</span>
+    <h1 class="title">
+      Para a mãe<em>que nos cria</em>
+      <em style="color:var(--leaf-deep); opacity:.6; font-size:.55em; font-style:normal; font-weight:300; letter-spacing:.05em; margin-top:6px;">— a Mãe Natureza.</em>
+    </h1>
+    <p class="lede">
+      Neste Dia das Mães, a Recickla convida você a um pequeno gesto de carinho com <strong>quem alimenta a vida</strong>. Três perguntas. Três descobertas. Um compromisso.
+    </p>
+  </section>
+
+  <!-- intro card -->
+  <section class="start-card" id="startCard">
+    <h2>Você sabe cuidar da Mãe&nbsp;Natureza?</h2>
+    <p>Toda escolha no mercado, na cozinha e na lixeira é uma carta de amor — ou um descuido — com o planeta. Veja onde você está nessa relação.</p>
+    <button class="cta" id="startBtn">
+      <span>Começar o quiz</span>
+      <span class="arrow">→</span>
+    </button>
+  </section>
+
+  <!-- quiz -->
+  <section class="quiz" id="quizSection" aria-live="polite">
+    <div class="progress">
+      <span id="progressLabel">01 / 03</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <article class="q-card">
+      <span class="q-num" id="qNum">01</span>
+      <h2 class="q-text" id="qText">Pergunta</h2>
+      <div class="options" id="optionsList"></div>
+      <div class="feedback" id="feedback">
+        <strong id="feedbackLabel">Resposta</strong>
+        <span id="feedbackText"></span>
+      </div>
+      <button class="next-btn" id="nextBtn">
+        <span id="nextLabel">Próxima</span>
+        <span>→</span>
+      </button>
+    </article>
+  </section>
+
+  <!-- gate (name + email) -->
+  <section class="gate" id="gateSection" aria-live="polite">
+    <div class="gate-card">
+      <div class="gate-eyebrow">— Quase lá —</div>
+      <h2>Antes do resultado,<em>vamos plantar uma semente.</em></h2>
+      <p class="gate-lede">Deixe seu nome e e-mail pra receber dicas, conteúdos e novidades da Recickla — e cuidar da Mãe Natureza junto com a gente.</p>
+
+      <form id="gateForm" novalidate>
+        <div class="field" id="fieldName">
+          <label for="inputName">Seu nome</label>
+          <input type="text" id="inputName" name="name" placeholder="Como devemos te chamar?" autocomplete="name" required>
+          <span class="field-error">Conte como te chamamos.</span>
+        </div>
+
+        <div class="field" id="fieldEmail">
+          <label for="inputEmail">Seu e-mail</label>
+          <input type="email" id="inputEmail" name="email" placeholder="voce@exemplo.com" autocomplete="email" inputmode="email" required>
+          <span class="field-error">Por favor, um e-mail válido.</span>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="inputConsent" checked>
+          <span>Concordo em receber comunicações da Recickla. Posso cancelar quando quiser.</span>
+        </label>
+
+        <button type="submit" class="gate-submit" id="gateSubmit">
+          <span>Ver meu resultado</span>
+          <span>→</span>
+        </button>
+      </form>
+
+      <div class="gate-foot">Seus dados ficam seguros · @recickla</div>
+    </div>
+  </section>
+
+  <!-- final -->
+  <section class="final" id="finalSection">
+    <span class="final-mark" id="finalMark">— Para a Mãe Natureza, com amor —</span>
+    <h2>Obrigada<em id="finalName">por cuidar.</em></h2>
+
+    <div class="score-card">
+      <div class="score-num"><span id="finalScore">0</span><span>/3</span></div>
+      <div class="score-label" id="scoreLabel">acertos</div>
+      <div class="score-msg" id="scoreMsg">"Quem cuida da terra, cuida do amanhã."</div>
+    </div>
+
+    <div class="tribute">
+      <h3>Um presente que dura mais que flores.</h3>
+      <p>Toda mãe — a sua e a nossa — merece um futuro com solos férteis, ar limpo e mesas fartas. E isso começa na sua próxima compra, no seu próximo prato, na sua próxima escolha.</p>
+      <p>Aproveitar o que está “feinho”, planejar antes de comprar, separar o que pode ser reaproveitado: pequenos gestos, grandes raízes.</p>
+      <p class="signoff">Com carinho, Recickla. 🌱</p>
+    </div>
+
+    <div class="share-row">
+      <button class="share-btn primary" id="shareBtn">
+        <span>Compartilhar</span>
+        <span>↗</span>
+      </button>
+      <button class="share-btn ghost" id="restartBtn">
+        <span>Refazer o quiz</span>
+        <span>↻</span>
+      </button>
+    </div>
+
+    <div class="divider">— @recickla —</div>
+  </section>
+
+  <footer>
+    Feito com <span>♥</span> pela Recickla
+  </footer>
+
+</div>
+
+<!-- Hidden iframe target for Google Forms submission -->
+<iframe name="gform_target" id="gform_target" style="display:none" aria-hidden="true"></iframe>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "Uma fruta ou legume com formato irregular ou aparência \"feia\" significa que ele não está bom para consumo?",
+    options: [
+      { letter: "A", text: "Sim" },
+      { letter: "B", text: "Não" }
+    ],
+    correct: 1,
+    feedbackLabel: "Resposta · B",
+    feedback: "Nem todo alimento precisa ter aparência perfeita para estar próprio para consumo. Frutas e legumes \"feios\" alimentam — e evitam toneladas de desperdício."
+  },
+  {
+    q: "Todo alimento vencido precisa ser jogado fora imediatamente?",
+    options: [
+      { letter: "A", text: "Sim" },
+      { letter: "B", text: "Depende do tipo de alimento e do armazenamento" },
+      { letter: "C", text: "Nunca" }
+    ],
+    correct: 1,
+    feedbackLabel: "Resposta · B",
+    feedback: "Alguns produtos têm diferença entre \"validade\" e \"consumo preferencial\". Observar aparência, cheiro e armazenamento ajuda a evitar desperdícios desnecessários."
+  },
+  {
+    q: "Fazer lista antes de ir ao mercado ajuda o meio ambiente?",
+    options: [
+      { letter: "A", text: "Não faz diferença" },
+      { letter: "B", text: "Ajuda a evitar compras por impulso" },
+      { letter: "C", text: "Só ajuda a economizar dinheiro" }
+    ],
+    correct: 1,
+    feedbackLabel: "Resposta · B",
+    feedback: "Quando compramos apenas o necessário, reduzimos desperdício de alimentos, embalagens e consumo excessivo. Lista boa = mãe natureza grata."
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+const startBtn = document.getElementById('startBtn');
+const startCard = document.getElementById('startCard');
+const quizSection = document.getElementById('quizSection');
+const gateSection = document.getElementById('gateSection');
+const finalSection = document.getElementById('finalSection');
+
+const qNumEl = document.getElementById('qNum');
+const qTextEl = document.getElementById('qText');
+const optionsEl = document.getElementById('optionsList');
+const feedbackEl = document.getElementById('feedback');
+const feedbackLabelEl = document.getElementById('feedbackLabel');
+const feedbackTextEl = document.getElementById('feedbackText');
+const nextBtn = document.getElementById('nextBtn');
+const nextLabel = document.getElementById('nextLabel');
+const progressFill = document.getElementById('progressFill');
+const progressLabel = document.getElementById('progressLabel');
+
+let participant = { name: '', email: '' };
+
+function pad(n){ return String(n).padStart(2,'0'); }
+
+function renderQuestion(){
+  answered = false;
+  const item = QUESTIONS[current];
+  qNumEl.textContent = pad(current + 1);
+  qTextEl.textContent = item.q;
+  progressLabel.textContent = `${pad(current+1)} / ${pad(QUESTIONS.length)}`;
+  progressFill.style.width = `${(current / QUESTIONS.length) * 100}%`;
+
+  optionsEl.innerHTML = '';
+  feedbackEl.classList.remove('show');
+  nextBtn.classList.remove('show');
+
+  item.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = `<span class="option-letter">${opt.letter}</span><span>${opt.text}</span>`;
+    btn.addEventListener('click', () => selectOption(idx, btn));
+    optionsEl.appendChild(btn);
+  });
+
+  nextLabel.textContent = current === QUESTIONS.length - 1 ? 'Ver resultado' : 'Próxima';
+}
+
+function selectOption(idx, btn){
+  if(answered) return;
+  answered = true;
+  const item = QUESTIONS[current];
+  const allBtns = optionsEl.querySelectorAll('.option');
+
+  allBtns.forEach((b, i) => {
+    b.classList.add('disabled');
+    if(i === item.correct) b.classList.add('correct');
+  });
+
+  if(idx === item.correct){
+    score++;
+  } else {
+    btn.classList.add('wrong');
+  }
+
+  feedbackLabelEl.textContent = item.feedbackLabel;
+  feedbackTextEl.textContent = item.feedback;
+  feedbackEl.classList.add('show');
+  nextBtn.classList.add('show');
+
+  progressFill.style.width = `${((current + 1) / QUESTIONS.length) * 100}%`;
+}
+
+nextBtn.addEventListener('click', () => {
+  if(current < QUESTIONS.length - 1){
+    current++;
+    renderQuestion();
+  } else {
+    showGate();
+  }
+});
+
+startBtn.addEventListener('click', () => {
+  startCard.style.display = 'none';
+  document.querySelector('.hero').style.display = 'none';
+  document.querySelector('.brand').style.marginBottom = '20px';
+  quizSection.classList.add('active');
+  renderQuestion();
+});
+
+function showGate(){
+  quizSection.classList.remove('active');
+  gateSection.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // gentle focus after the scroll settles
+  setTimeout(() => {
+    const nameInput = document.getElementById('inputName');
+    if(nameInput && !participant.name) nameInput.focus({ preventScroll: true });
+  }, 450);
+}
+
+// ——— form handling ———
+const gateForm = document.getElementById('gateForm');
+const fieldName = document.getElementById('fieldName');
+const fieldEmail = document.getElementById('fieldEmail');
+const inputName = document.getElementById('inputName');
+const inputEmail = document.getElementById('inputEmail');
+const gateSubmit = document.getElementById('gateSubmit');
+
+function validEmail(v){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+}
+
+[inputName, inputEmail].forEach(inp => {
+  inp.addEventListener('input', () => {
+    inp.parentElement.classList.remove('error');
+  });
+});
+
+gateForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = inputName.value.trim();
+  const email = inputEmail.value.trim();
+
+  let ok = true;
+  if(name.length < 2){ fieldName.classList.add('error'); ok = false; }
+  if(!validEmail(email)){ fieldEmail.classList.add('error'); ok = false; }
+  if(!ok) return;
+
+  participant = { name, email, score, total: QUESTIONS.length, ts: new Date().toISOString() };
+
+  // Persist locally as a backup
+  try {
+    const log = JSON.parse(localStorage.getItem('recickla_leads') || '[]');
+    log.push(participant);
+    localStorage.setItem('recickla_leads', JSON.stringify(log));
+  } catch(_){}
+
+  // ——— Submit to Google Forms via hidden iframe ———
+  // Google Forms blocks cross-origin fetch, so we POST through a hidden form
+  // targeting an off-screen iframe. The submission goes through silently.
+  try {
+    const GFORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScm9dYvkW-N9Ola2GkzrTMTB3tncVa-tW9wpbhqaoudz9jmfg/formResponse';
+    const ENTRY_NAME  = 'entry.2139076513';
+    const ENTRY_EMAIL = 'entry.146311926';
+
+    const hidden = document.createElement('form');
+    hidden.action = GFORM_ACTION;
+    hidden.method = 'POST';
+    hidden.target = 'gform_target';
+    hidden.style.display = 'none';
+
+    const f1 = document.createElement('input');
+    f1.type = 'hidden'; f1.name = ENTRY_NAME; f1.value = name;
+    hidden.appendChild(f1);
+
+    const f2 = document.createElement('input');
+    f2.type = 'hidden'; f2.name = ENTRY_EMAIL; f2.value = email;
+    hidden.appendChild(f2);
+
+    document.body.appendChild(hidden);
+    hidden.submit();
+    setTimeout(() => hidden.remove(), 1500);
+  } catch(_){ /* keep going even if it fails */ }
+
+  gateSubmit.disabled = true;
+  gateSubmit.innerHTML = '<span>Plantando…</span> <span>🌱</span>';
+  setTimeout(showFinal, 700);
+});
+
+function showFinal(){
+  gateSection.classList.remove('active');
+  finalSection.classList.add('active');
+
+  // personalize
+  const firstName = participant.name ? participant.name.split(' ')[0] : '';
+  if(firstName){
+    document.getElementById('finalMark').textContent = `— Obrigada, ${firstName} —`;
+    document.getElementById('finalName').textContent = 'por cuidar com a gente.';
+  }
+
+  document.getElementById('finalScore').textContent = score;
+  const label = document.getElementById('scoreLabel');
+  const msg = document.getElementById('scoreMsg');
+
+  if(score === 3){
+    label.textContent = 'Você é uma filha exemplar da Terra';
+    msg.innerHTML = '"Você já planta o futuro. Continue regando."';
+  } else if(score === 2){
+    label.textContent = 'Quase lá — a Mãe Natureza sorri';
+    msg.innerHTML = '"Pequenos ajustes, grandes colheitas."';
+  } else if(score === 1){
+    label.textContent = 'Tem espaço pra crescer juntos';
+    msg.innerHTML = '"Toda relação começa com presença. Você está aqui."';
+  } else {
+    label.textContent = 'Hora de regar essa amizade';
+    msg.innerHTML = '"A natureza é paciente — e te espera de volta."';
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('restartBtn').addEventListener('click', () => {
+  current = 0;
+  score = 0;
+  finalSection.classList.remove('active');
+  document.querySelector('.hero').style.display = '';
+  document.querySelector('.brand').style.marginBottom = '28px';
+  startCard.style.display = '';
+  // reset gate
+  gateSubmit.disabled = false;
+  gateSubmit.innerHTML = '<span>Ver meu resultado</span> <span>→</span>';
+  // reset final defaults so re-entries don't show stale name
+  document.getElementById('finalMark').textContent = '— Para a Mãe Natureza, com amor —';
+  document.getElementById('finalName').textContent = 'por cuidar.';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+document.getElementById('shareBtn').addEventListener('click', async () => {
+  const shareData = {
+    title: 'Recickla · Dia das Mães',
+    text: `Acertei ${score}/3 no quiz da @recickla pelo Dia da Mãe Natureza 🌱 Faça você também:`,
+    url: window.location.href
+  };
+  try {
+    if(navigator.share){
+      await navigator.share(shareData);
+    } else {
+      await navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
+      const btn = document.getElementById('shareBtn');
+      const original = btn.innerHTML;
+      btn.innerHTML = '<span>Link copiado!</span> <span>✓</span>';
+      setTimeout(() => btn.innerHTML = original, 2200);
+    }
+  } catch(e){ /* user cancelled */ }
+});
+</script>
+</body>
+</html>
